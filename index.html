@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YELLOW SLICE — Pizza & More</title>
+<style>
+:root{--y:#ffd400;--bg:#101010;--panel:#1b1b1b;--muted:#b9b9b9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101010ed;border-bottom:1px solid #333;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1.5px;text-decoration:none;color:#fff}.logo span{color:var(--y)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#eee;text-decoration:none;font-weight:bold;font-size:14px}nav a:hover,nav a.active{color:var(--y)}
+.lang button{background:none;color:#aaa;border:0;padding:6px;cursor:pointer}.lang button.active{color:var(--y);font-weight:bold}
+.hero{min-height:440px;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#000 5%,#000c 50%,#0002),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1500') center/cover}
+.hero-content{max-width:560px}.eyebrow{color:var(--y);font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:14px 0}.hero h1 span{color:var(--y)}.hero p{color:#ddd;line-height:1.7;max-width:430px}
+.btn{display:inline-block;background:var(--y);color:#111;text-decoration:none;border:0;border-radius:5px;padding:14px 22px;font-weight:900;cursor:pointer;margin-top:12px}
+section{padding:48px 6%}.section-heading{text-align:center;margin-bottom:28px}.section-heading small{color:var(--y);letter-spacing:3px;font-weight:bold}.section-heading h2{font-size:34px;margin:9px 0}.section-heading h2 span{color:var(--y)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:var(--panel);padding:26px;border:1px solid #333;border-radius:9px}.feature b{color:var(--y);font-size:20px}.feature p{color:var(--muted);line-height:1.6}
+.promo{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#191919;border-radius:12px;overflow:hidden}.promo img{width:100%;height:300px;object-fit:cover}.promo div{padding:25px}.promo h2{font-size:32px}.promo p{color:var(--muted);line-height:1.6}
+footer{padding:28px 6%;border-top:1px solid #333;color:#888;text-align:center}
+@media(max-width:700px){header{padding:14px 4%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:18px}nav a{font-size:13px}.hero{min-height:390px;padding:45px 6%}.features{grid-template-columns:1fr}.promo{grid-template-columns:1fr}.promo img{height:220px}section{padding:36px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">YELLOW <span>SLICE.</span></a>
+  <nav><a class="active" href="index.html" data-pl="Główna" data-en="Home">Główna</a><a href="menu.html" data-pl="Menu i zamówienie" data-en="Menu & Order">Menu i zamówienie</a></nav>
+  <div class="lang"><button class="active" onclick="setLang('pl')" id="pl">PL</button><button onclick="setLang('en')" id="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">FRESH • HOT • DELICIOUS</div>
+  <h1>GOOD PIZZA.<br><span>GOOD MOOD.</span></h1>
+  <p id="heroText">Prawdziwa pizza, świeże składniki i smak, do którego chce się wracać.</p>
+  <a class="btn" href="menu.html" id="heroBtn">ZOBACZ MENU</a>
+ </div>
+</section>
+<section>
+ <div class="section-heading"><small id="whySmall">DLACZEGO MY?</small><h2 id="whyTitle">WIĘCEJ NIŻ <span>PIZZA</span></h2></div>
+ <div class="features">
+  <div class="feature"><b id="f1t">Świeże składniki</b><p id="f1p">Dbamy o jakość produktów i smak każdego dania.</p></div>
+  <div class="feature"><b id="f2t">Przygotowane na świeżo</b><p id="f2p">Każde zamówienie przygotowujemy z dbałością o szczegóły.</p></div>
+  <div class="feature"><b id="f3t">Dobry klimat</b><p id="f3p">Pyszne jedzenie i przyjemna atmosfera — tak lubimy najbardziej.</p></div>
+ </div>
+</section>
+<section>
+ <div class="promo">
+  <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1000" alt="Pizza Margherita">
+  <div><div class="eyebrow" id="promoSmall">TWOJE NOWE ULUBIONE MIEJSCE</div><h2 id="promoTitle">Masz ochotę na coś dobrego?</h2><p id="promoText">Sprawdź nasze pizze, świeże sałatki i napoje. Wybierz ulubione pozycje i dodaj je do koszyka.</p><a class="btn" href="menu.html" id="promoBtn">PRZEJDŹ DO MENU</a></div>
+ </div>
+</section>
+</main>
+<footer>YELLOW SLICE © 2026 · <span id="footerText">Smacznego!</span></footer>
+<script>
+const copy={
+pl:{hero:"Prawdziwa pizza, świeże składniki i smak, do którego chce się wracać.",heroBtn:"ZOBACZ MENU",whySmall:"DLACZEGO MY?",whyTitle:"WIĘCEJ NIŻ <span>PIZZA</span>",f1t:"Świeże składniki",f1p:"Dbamy o jakość produktów i smak każdego dania.",f2t:"Przygotowane na świeżo",f2p:"Każde zamówienie przygotowujemy z dbałością o szczegóły.",f3t:"Dobry klimat",f3p:"Pyszne jedzenie i przyjemna atmosfera — tak lubimy najbardziej.",promoSmall:"TWOJE NOWE ULUBIONE MIEJSCE",promoTitle:"Masz ochotę na coś dobrego?",promoText:"Sprawdź nasze pizze, świeże sałatki i napoje. Wybierz ulubione pozycje i dodaj je do koszyka.",promoBtn:"PRZEJDŹ DO MENU",footer:"Smacznego!"},
+en:{hero:"Real pizza, fresh ingredients and a taste you'll want to come back for.",heroBtn:"VIEW MENU",whySmall:"WHY CHOOSE US?",whyTitle:"MORE THAN <span>PIZZA</span>",f1t:"Fresh ingredients",f1p:"We care about the quality of our ingredients and every dish.",f2t:"Made fresh",f2p:"Every order is prepared with care and attention to detail.",f3t:"Great atmosphere",f3p:"Delicious food and a welcoming atmosphere — just how we like it.",promoSmall:"YOUR NEW FAVORITE PLACE",promoTitle:"Craving something delicious?",promoText:"Explore our pizzas, fresh salads and drinks. Choose your favorites and add them to your cart.",promoBtn:"GO TO MENU",footer:"Enjoy your meal!"}
+};
+function setLang(l){document.documentElement.lang=l;document.getElementById('pl').classList.toggle('active',l==='pl');document.getElementById('en').classList.toggle('active',l==='en');document.querySelectorAll('nav a').forEach(a=>a.textContent=a.dataset[l]);Object.keys(copy[l]).forEach(k=>{const el=document.getElementById(k);if(el)el.innerHTML=copy[l][k]})}
+</script>
+</body></html>

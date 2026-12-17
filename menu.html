@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu & Zamówienie — YELLOW SLICE</title>
+<style>
+:root{--y:#ffd400;--bg:#101010;--panel:#1b1b1b;--muted:#b9b9b9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101010ed;border-bottom:1px solid #333;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1.5px;text-decoration:none;color:#fff}.logo span{color:var(--y)}
+nav{display:flex;gap:20px}nav a{color:#eee;text-decoration:none;font-weight:bold;font-size:14px}nav a:hover,nav a.active{color:var(--y)}
+.lang button{background:none;color:#aaa;border:0;padding:6px;cursor:pointer}.lang button.active{color:var(--y);font-weight:bold}
+.pagehero{padding:42px 6%;background:linear-gradient(90deg,#000b,#0004),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400') center/cover}.pagehero small{color:var(--y);letter-spacing:3px;font-weight:bold}.pagehero h1{font-size:clamp(36px,7vw,58px);margin:10px 0}
+section{padding:32px 6%}.category{display:flex;align-items:center;gap:16px;margin:22px 0 20px}.category h2{white-space:nowrap;font-size:25px;margin:0}.category h2 span{color:var(--y)}.category:after{content:"";height:1px;background:#555;flex:1}.category:before{content:"";height:1px;background:#555;flex:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #303030;border-radius:10px;overflow:hidden}.card img{width:100%;height:165px;object-fit:cover}.info{padding:15px}.info h3{margin:0 0 7px}.info p{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{color:var(--y);font-size:19px;font-weight:bold}.add{background:var(--y);border:0;border-radius:4px;padding:10px 13px;font-weight:bold;cursor:pointer}
+.cartbox{background:var(--panel);border:1px solid #333;border-radius:10px;padding:20px;max-width:850px}.cartrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #333}.cartrow button{background:none;color:#ff7777;border:0;font-size:18px;cursor:pointer}.muted{color:var(--muted)}.total{font-size:23px;font-weight:bold;margin:20px 0}.total span{color:var(--y)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}input,textarea{width:100%;background:#101010;border:1px solid #444;border-radius:5px;color:white;padding:13px;font:inherit}textarea{grid-column:1/-1;min-height:85px;resize:vertical}.submit{background:var(--y);border:0;border-radius:5px;padding:14px;font-weight:bold;cursor:pointer;grid-column:1/-1}
+.notice{font-size:12px;color:#999;line-height:1.5;margin-top:15px}footer{padding:28px 6%;border-top:1px solid #333;color:#888;text-align:center}
+@media(max-width:700px){header{padding:14px 4%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:18px}nav a{font-size:13px}.pagehero{padding:35px 5%}section{padding:26px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:125px}.info{padding:11px}.info p{font-size:12px;min-height:50px}.bottom{align-items:flex-start;flex-direction:column}.add{width:100%}form{grid-template-columns:1fr}textarea,.submit{grid-column:auto}}
+</style></head>
+<body>
+<header>
+<a class="logo" href="index.html">YELLOW <span>SLICE.</span></a>
+<nav><a href="index.html" data-pl="Główna" data-en="Home">Główna</a><a class="active" href="menu.html" data-pl="Menu i zamówienie" data-en="Menu & Order">Menu i zamówienie</a></nav>
+<div class="lang"><button class="active" onclick="setLang('pl')" id="pl">PL</button><button onclick="setLang('en')" id="en">EN</button></div>
+</header>
+<div class="pagehero"><small id="eyebrow">ŚWIEŻO I PYSZNIE</small><h1 id="pageTitle">NASZE <span style="color:#ffd400">MENU</span></h1></div>
+<main>
+<section>
+<div class="category"><h2 id="pizzaTitle">PIZZE</h2></div><div class="grid" id="pizzas"></div>
+<div class="category"><h2 id="saladTitle">SAŁATKI</h2></div><div class="grid" id="salads"></div>
+<div class="category"><h2 id="drinkTitle">NAPOJE</h2></div><div class="grid" id="drinks"></div>
+</section>
+<section id="order">
+<div class="category"><h2 id="cartTitle">TWÓJ <span style="color:#ffd400">KOSZYK</span></h2></div>
+<div class="cartbox"><div id="cartItems" class="muted">Twój koszyk jest pusty.</div><div class="total"><span id="totalLabel">Razem:</span> <span id="total">0</span> zł</div>
+<form id="orderForm">
+<input id="customer" placeholder="Imię i nazwisko" required>
+<input id="phone" placeholder="Numer telefonu" required>
+<textarea id="address" placeholder="Adres dostawy lub uwagi do zamówienia"></textarea>
+<button class="submit" id="submitBtn" type="submit">WYŚLIJ ZAMÓWIENIE</button>
+</form>
+<p class="notice" id="notice">Wersja demonstracyjna: formularz nie wysyła zamówienia do restauracji. Do prawdziwej obsługi zamówień trzeba podłączyć system rezerwacji/zamówień lub serwer.</p>
+</div></section>
+</main><footer>YELLOW SLICE © 2026</footer>
+<script>
+const products=[
+{id:1,cat:"pizza",name:"Pepperoni",price:32,img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700",pl:"Sos pomidorowy, mozzarella, pepperoni, oregano.",en:"Tomato sauce, mozzarella, pepperoni, oregano."},
+{id:2,cat:"pizza",name:"Margherita",price:27,img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700",pl:"Sos pomidorowy, mozzarella, bazylia.",en:"Tomato sauce, mozzarella, fresh basil."},
+{id:3,cat:"pizza",name:"BBQ Chicken",price:38,img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700",pl:"Kurczak, sos BBQ, mozzarella, czerwona cebula.",en:"Chicken, BBQ sauce, mozzarella, red onion."},
+{id:4,cat:"pizza",name:"Four Cheese",price:36,img:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700",pl:"Mozzarella, gorgonzola, parmezan, gouda.",en:"Mozzarella, gorgonzola, parmesan, gouda."},
+{id:5,cat:"salad",name:"Caesar Salad",price:29,img:"https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=700",pl:"Sałata rzymska, kurczak, grzanki, parmezan, sos Caesar.",en:"Romaine lettuce, chicken, croutons, parmesan, Caesar dressing."},
+{id:6,cat:"salad",name:"Greek Salad",price:25,img:"https://images.unsplash.com/photo-1540432797114-187727adf19b?w=700",pl:"Pomidor, ogórek, feta, oliwki, czerwona cebula.",en:"Tomato, cucumber, feta, olives, red onion."},
+{id:7,cat:"salad",name:"Italian Salad",price:28,img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700",pl:"Mix sałat, mozzarella, pomidorki koktajlowe, oliwki, pesto.",en:"Mixed greens, mozzarella, cherry tomatoes, olives, pesto."},
+{id:8,cat:"drink",name:"Cola",price:9,img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700",pl:"Schłodzony napój gazowany.",en:"Chilled fizzy soft drink."},
+{id:9,cat:"drink",name:"Lemonade",price:12,img:"https://images.unsplash.com/photo-1513558161293-c44b4a9d2bc5?w=700",pl:"Domowa lemoniada cytrynowa.",en:"Homemade lemon lemonade."}
+];
+let lang="pl",cart=JSON.parse(localStorage.getItem("ys-cart")||"[]");
+const words={pl:{desc:"Składniki",add:"DODAJ",empty:"Twój koszyk jest pusty.",remove:"Usuń",total:"Razem:",eyebrow:"ŚWIEŻO I PYSZNIE",pizza:"PIZZE",salad:"SAŁATKI",drink:"NAPOJE",cart:"TWÓJ <span style='color:#ffd400'>KOSZYK</span>",submit:"WYŚLIJ ZAMÓWIENIE",notice:"Wersja demonstracyjna: formularz nie wysyła zamówienia do restauracji. Do prawdziwej obsługi zamówień trzeba podłączyć system zamówień lub serwer.",customer:"Imię i nazwisko",phone:"Numer telefonu",address:"Adres dostawy lub uwagi do zamówienia"},
+en:{desc:"Ingredients",add:"ADD",empty:"Your cart is empty.",remove:"Remove",total:"Total:",eyebrow:"FRESH & DELICIOUS",pizza:"PIZZAS",salad:"SALADS",drink:"DRINKS",cart:"YOUR <span style='color:#ffd400'>CART</span>",submit:"SEND ORDER",notice:"Demo version: this form does not send orders to the restaurant. A real ordering system or server must be connected to process orders.",customer:"Full name",phone:"Phone number",address:"Delivery address or order notes"}};
+function renderCategory(cat,id){document.getElementById(id).innerHTML=products.filter(p=>p.cat===cat).map(p=>`<article class="card"><img src="${p.img}" alt="${p.name}"><div class="info"><h3>${p.name}</h3><p>${lang==="pl"?p.pl:p.en}</p><div class="bottom"><span class="price">${p.price} zł</span><button class="add" onclick="add(${p.id})">${words[lang].add}</button></div></div></article>`).join("")}
+function renderMenu(){renderCategory("pizza","pizzas");renderCategory("salad","salads");renderCategory("drink","drinks")}
+function save(){localStorage.setItem("ys-cart",JSON.stringify(cart));renderCart()}
+function add(id){let p=products.find(x=>x.id===id),old=cart.find(x=>x.id===id);if(old)old.qty++;else cart.push({...p,qty:1});save()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save()}
+function renderCart(){let el=document.getElementById("cartItems");if(!cart.length){el.className="muted";el.textContent=words[lang].empty}else{el.className="";el.innerHTML=cart.map(p=>`<div class="cartrow"><span>${p.name} × ${p.qty}</span><span>${p.price*p.qty} zł <button onclick="removeItem(${p.id})" aria-label="Remove">×</button></span></div>`).join("")}document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price*p.qty,0)}
+function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById("pl").classList.toggle("active",l==="pl");document.getElementById("en").classList.toggle("active",l==="en");document.querySelectorAll("nav a").forEach(a=>a.textContent=a.dataset[l]);let w=words[l];document.getElementById("eyebrow").textContent=w.eyebrow;document.getElementById("pizzaTitle").textContent=w.pizza;document.getElementById("saladTitle").textContent=w.salad;document.getElementById("drinkTitle").textContent=w.drink;document.getElementById("cartTitle").innerHTML=w.cart;document.getElementById("totalLabel").textContent=w.total;document.getElementById("submitBtn").textContent=w.submit;document.getElementById("notice").textContent=w.notice;document.getElementById("customer").placeholder=w.customer;document.getElementById("phone").placeholder=w.phone;document.getElementById("address").placeholder=w.address;renderMenu();renderCart()}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert(lang==="pl"?"Koszyk jest pusty.":"Your cart is empty.");return}alert(lang==="pl"?"To jest wersja demonstracyjna — zamówienie nie zostało wysłane.":"This is a demo — your order was not sent.");});
+renderMenu();renderCart();
+</script></body></html>
